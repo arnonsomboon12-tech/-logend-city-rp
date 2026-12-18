@@ -2081,5 +2081,38 @@
     })();
   </script>
 </body>
+  <script>
+const CONFIG_URL = "./config.json";
+
+async function loadLogendConfig() {
+  try {
+    const res = await fetch(`${CONFIG_URL}?v=${Date.now()}`);
+    if (!res.ok) throw new Error("โหลด config.json ไม่ได้");
+    const cfg = await res.json();
+
+    const setHref = (id, url) => {
+      const el = document.getElementById(id);
+      if (el && url) el.href = url;
+    };
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el && text) el.textContent = text;
+    };
+
+    setText("server-name", cfg.serverName);
+    setText("announcement-text", cfg.announcement);
+    setHref("btn-dl-pc", cfg.downloadPc);
+    setHref("btn-dl-64", cfg.download64);
+    setHref("btn-dl-32", cfg.download32);
+    setHref("btn-discord", cfg.discord);
+    setHref("btn-facebook", cfg.facebook);
+  } catch (err) {
+    console.warn("ใช้ค่าสำรองในเครื่องแทน:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadLogendConfig);
+</script>
+
 </html>
 ```
